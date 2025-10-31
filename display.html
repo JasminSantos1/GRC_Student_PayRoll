@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+      <head>
+        <title>Payroll Display</title>
+        <link rel="stylesheet" href="style.css">
+      </head>
+  <body class="display-body">
+      <div class="display-box">
+        <h2>PAYROLL PROGRAM</h2>
+        <div id="output"></div>
+      </div>
+
+          <script>
+            const params = new URLSearchParams(window.location.search);
+            const idnum = params.get("idnum");
+            const lname = params.get("lname");
+            const fname = params.get("fname");
+            const mname = params.get("mname");
+            const position = params.get("position");
+            const rate = parseFloat(params.get("rate"));
+            const days = parseFloat(params.get("days"));
+
+            const gross = rate * days;
+            const sss = gross * 0.05;
+            const pagibig = gross * 0.03;
+            const philhealth = gross * 0.02;
+            const tax = gross * 0.05;
+            const total = sss + pagibig + philhealth + tax;
+            const net = gross - total;
+
+            document.getElementById("output").innerHTML = `
+              <p><b>ID:</b> ${idnum}</p>
+              <p><b>NAME:</b> ${lname}, ${fname} ${mname}</p>
+              <p><b>POSITION:</b> ${position}</p>
+              <p><b>RATE:</b> ${rate.toFixed(2)}</p>
+              <p><b>DAYS:</b> ${days}</p>
+              <p><b>GROSS PAY:</b> ${gross.toFixed(2)}</p>
+              <br>
+              <p class="bold">DEDUCTIONS</p>
+              <p>SSS(5%): <span class="right">${sss.toFixed(2)}</span></p>
+              <p>PAG-IBIG(3%): <span class="right">${pagibig.toFixed(2)}</span></p>
+              <p>PHILHEALTH(2%): <span class="right">${philhealth.toFixed(2)}</span></p>
+              <p>TAX(5%): <span class="right">${tax.toFixed(2)}</span></p>
+              <hr>
+              <p><b>TOTAL DEDUCTION:</b> <span class="right">${total.toFixed(2)}</span></p>
+              <br>
+              <p><b>NET PAY:</b> ${net.toFixed(2)}</p>
+            `;
+          </script>
+  </body>
+</html>

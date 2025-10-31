@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+    <head>
+      <title>GRC Payroll Program</title>
+      <link rel="stylesheet" href="style.css">
+    </head>
+
+    <body class="display-body">
+      <h1><u>GRC PAYROLL PROGRAM</u></h1>
+
+        <div class="display-box">
+            <label>ID NUMBER:</label>
+            <input type="text" id="idnum">
+
+            <label>LAST NAME:</label>
+            <input type="text" id="lname">
+
+            <label>FIRST NAME:</label>
+            <input type="text" id="fname">
+
+            <label>MIDDLE NAME:</label>
+            <input type="text" id="mname">
+
+            <label>POSITION:</label>
+            <input type="text" id="position">
+
+            <label>RATE:</label>
+            <input type="number" id="rate">
+
+            <label>WORK DAYS:</label>
+            <input type="number" id="days">
+
+            <button onclick="submitData()">SUBMIT</button>
+          </div>
+
+        <script>
+          function submitData() {
+            const data = {
+              idnum: document.getElementById("idnum").value,
+              lname: document.getElementById("lname").value,
+              fname: document.getElementById("fname").value,
+              mname: document.getElementById("mname").value,
+              position: document.getElementById("position").value,
+              rate: parseFloat(document.getElementById("rate").value),
+              days: parseFloat(document.getElementById("days").value)
+            };
+
+            if (!data.idnum || !data.lname || !data.fname || !data.position || isNaN(data.rate) || isNaN(data.days)) {
+              alert("Please fill out all fields properly.");
+              return;
+            }
+
+            const params = new URLSearchParams(data).toString();
+            window.location.href = "display.html?" + params;
+          }
+        </script>
+    </body>
+</html>
